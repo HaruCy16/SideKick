@@ -5,11 +5,12 @@
  */
 
 // Database credentials
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASSWORD', '');
-define('DB_NAME', 'sidekick_db');
-define('DB_PORT', '3306');
+// Environment variables (Docker) take precedence; defaults match XAMPP.
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASSWORD', getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '');
+define('DB_NAME', getenv('DB_NAME') ?: 'sidekick_db');
+define('DB_PORT', getenv('DB_PORT') ?: '3306');
 
 try {
     // Create DSN (Data Source Name)

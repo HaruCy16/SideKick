@@ -84,7 +84,48 @@ SideKick/
 └── README.md                # This file
 ```
 
-## Installation
+## Quick start with Docker (recommended)
+
+Requires Docker Desktop. No XAMPP needed.
+
+```bash
+docker compose up -d --build   # or: npm run docker:up
+```
+
+| Service | URL |
+|---|---|
+| App | http://localhost:8090/SideKick/ |
+| phpMyAdmin | http://localhost:8091 |
+| MariaDB (from host tools) | `localhost:3307`, user `sidekick` / `sidekick`, db `sidekick_db` |
+
+Demo accounts (dummy data from `database/init/02-seed.sql`):
+
+| Role | Email | Password | Sees |
+|---|---|---|---|
+| Admin | admin@test.com | AdminPass123! | Everything: 8 projects, 26 tasks, all invoices |
+| Project manager | manager@test.com | ManagerPass123! | The 4 projects Maria Santos manages; can edit those only |
+| Freelancer | freelancer@test.com | FreelancerPass123! | The 3 projects Jordan Reyes works on; moves only his own 8 tasks |
+| Client | client@test.com | ClientPass123! | Northwind Studio's 3 projects and invoices, read-only |
+
+The seed also has a second manager, three more freelancers and two more clients (password `FreelancerPass123!`), so each role sees a different slice of the data. Access rules live in `includes/scope.php`.
+
+- Source is bind-mounted, so code edits show up without a rebuild.
+- The SQL in `database/init/` runs only when the database volume is empty. To reload it (for example after pulling new seed data): `npm run docker:reset-db` (this deletes all data).
+- On XAMPP with an empty `sidekick_db`, import `database/init/01-schema.sql` then `02-seed.sql`. An existing database only needs `03-notes.sql`: it adds the `note`, `activity` and `notification` tables and inserts no data.
+- Seed dates are relative to when the database was created, so after a few weeks the 30-day figures shrink and many tasks show as overdue. Run `npm run docker:reset-db` to refresh the demo.
+
+### End-to-end tests (Playwright)
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e          # runs against the Docker stack
+npm run test:e2e:report   # opens the HTML report with screenshots of every page
+```
+
+Set `BASE_URL=http://localhost/SideKick/` to run the same tests against XAMPP.
+
+## Installation (XAMPP)
 
 ### Prerequisites
 - PHP 7.0 or higher

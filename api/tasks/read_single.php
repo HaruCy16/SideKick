@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/auth_guard.php';
+require_once __DIR__ . '/../../includes/scope.php';
 
 // Only accept GET requests
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -50,6 +51,14 @@ try {
     
     if (!$task) {
         http_response_code(404);
+        respond_json('error', 'Task not found', null, 404);
+    }
+
+    // Only tasks inside the viewer's scope
+    [$scope_sql, $scope_params] = sk_task_scope(sk_viewer($pdo));
+    $chk = $pdo->prepare("SELECT 1 FROM task t WHERE t.task_id = ? AND $scope_sql");
+    $chk->execute(array_merge([intval($task_id)], $scope_params));
+    if (!$chk->fetchColumn()) {
         respond_json('error', 'Task not found', null, 404);
     }
     

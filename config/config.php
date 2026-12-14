@@ -18,7 +18,7 @@ define('SESSION_TIMEOUT', 30); // minutes
 define('SESSION_NAME', 'SIDEKICK_SESSION');
 
 // Create sessions directory if it doesn't exist
-$sessionPath = __DIR__ . '/../sessions/';
+$sessionPath = getenv('SESSION_PATH') ?: __DIR__ . '/../sessions/';
 if (!is_dir($sessionPath)) {
     mkdir($sessionPath, 0755, true);
 }
@@ -98,7 +98,7 @@ if (!file_exists(LOG_DIR)) {
 ini_set('error_log', ERROR_LOG_FILE);
 
 // ===== CURRENCY AND FORMATTING =====
-define('CURRENCY_SYMBOL', '$');
+define('APP_CURRENCY_SYMBOL', '$');
 define('CURRENCY_CODE', 'USD');
 define('DATE_FORMAT', 'Y-m-d');
 define('DATETIME_FORMAT', 'Y-m-d H:i:s');

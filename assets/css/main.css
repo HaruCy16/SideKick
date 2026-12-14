@@ -1,3 +1,132 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================================
+   SideKick design system
+   Primary: indigo-600 (#4F46E5) · Brand gradient: blue-600 → indigo-600
+   Neutrals: slate · Font: Plus Jakarta Sans · Icons: Tabler (webfont)
+   ========================================================================== */
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
+  :focus-visible { @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900; }
+  [hidden] { display: none !important; } /* beat utility classes like .flex */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 h-10 text-sm font-semibold whitespace-nowrap
+           transition-colors duration-150 select-none disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-sm { @apply h-8 px-3 text-xs; }
+  .btn-lg { @apply h-12 px-6 text-base; }
+  .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-sm; }
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900
+           dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700 dark:hover:text-white;
+  }
+  .btn-ghost { @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white; }
+  .btn-danger { @apply bg-white text-red-600 border border-red-200 hover:bg-red-50 dark:bg-transparent dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/40; }
+  .btn-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900
+           dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors duration-150;
+  }
+
+  /* ---- Surfaces ---- */
+  .card { @apply bg-white border border-slate-200 rounded-lg dark:bg-slate-900 dark:border-slate-800; }
+  .card-header { @apply flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800; }
+  .card-title { @apply text-sm font-semibold text-slate-900 dark:text-white; }
+  .card-body { @apply p-5; }
+
+  /* ---- Forms ---- */
+  .label { @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5; }
+  .input {
+    @apply block w-full h-10 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder-slate-400
+           transition-colors duration-150 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none
+           dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:placeholder-slate-500;
+  }
+  textarea.input { @apply h-auto py-2.5 leading-relaxed; }
+  .input-lg { @apply h-12 text-base; }
+  .help { @apply mt-1.5 text-xs text-slate-500 dark:text-slate-400; }
+  .field-error { @apply mt-1.5 text-xs font-medium text-red-600 dark:text-red-400; }
+
+  /* Accessible switch: real checkbox, visually styled */
+  .switch { @apply relative inline-flex items-center cursor-pointer; }
+  .switch input { @apply sr-only; }
+  .switch .track { @apply w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-700 transition-colors duration-150; }
+  .switch .thumb { @apply absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-150; }
+  .switch input:checked + .track { @apply bg-indigo-600; }
+  .switch input:checked + .track + .thumb { @apply translate-x-5; }
+  .switch input:focus-visible + .track { @apply ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900; }
+
+  /* ---- Badges ---- */
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap; }
+  .badge-dot::before { content: ''; @apply w-1.5 h-1.5 rounded-full bg-current; }
+
+  /* ---- Navigation ---- */
+  .nav-link {
+    @apply flex items-center gap-3 h-10 px-3 rounded-md text-sm font-medium text-slate-600 transition-colors duration-150
+           hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white;
+  }
+  .nav-link .ti { @apply text-lg text-slate-400 dark:text-slate-500; }
+  .nav-link[aria-current="page"] { @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300; }
+  .nav-link[aria-current="page"] .ti { @apply text-indigo-600 dark:text-indigo-300; }
+
+  /* ---- Page header ---- */
+  .page-title { @apply text-2xl font-bold tracking-tight text-slate-900 dark:text-white; }
+  .page-subtitle { @apply mt-1 text-sm text-slate-500 dark:text-slate-400; }
+
+  /* ---- Tables ---- */
+  .table { @apply w-full text-sm; }
+  .table th { @apply px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/60; }
+  .table td { @apply px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300; }
+  .table tbody tr { @apply hover:bg-slate-50 dark:hover:bg-slate-800/40; }
+
+  /* ---- Misc ---- */
+  .avatar { @apply inline-flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold shrink-0; }
+  .skeleton { @apply animate-pulse rounded-md bg-slate-200 dark:bg-slate-800; }
+  .progress { @apply h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden; }
+  .progress > span { @apply block h-full rounded-full bg-indigo-600; }
+  .empty-state { @apply flex flex-col items-center justify-center text-center py-16 px-6 text-slate-500 dark:text-slate-400; }
+  .empty-state .ti { @apply text-4xl text-slate-300 dark:text-slate-600 mb-3; }
+}
+
+/* Status badges are composed in JS (badge-${status}), so keep them outside the purgeable layer. */
+.badge-active, .badge-in_progress { @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300; }
+.badge-completed, .badge-paid, .badge-success { @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300; }
+.badge-pending, .badge-warning { @apply bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300; }
+.badge-on_hold, .badge-neutral { @apply bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300; }
+.badge-cancelled, .badge-overdue, .badge-high { @apply bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300; }
+.badge-medium { @apply bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300; }
+.badge-low { @apply bg-slate-100 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300; }
+
+/* ---- Landing hero ---- */
+@layer components {
+  .glass-card { @apply rounded-xl border border-white/10 bg-slate-900/70 shadow-2xl shadow-black/50 backdrop-blur-xl; }
+  .pill-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-7 text-sm font-semibold text-white
+           shadow-[0_8px_30px_-6px_rgba(79,70,229,0.7)] transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.98];
+  }
+  .pill-outline {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-sm font-semibold text-white
+           transition-colors duration-150 hover:border-white/40 hover:bg-white/10;
+  }
+}
+@keyframes sk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-float { animation: sk-float 7s ease-in-out infinite; }
+.animate-float-delayed { animation: sk-float 7s ease-in-out 2s infinite; }
+
+/* Landing: section chrome matching the dark hero */
+@layer components {
+  .glass-panel { @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-indigo-200; }
+  .text-gradient { @apply bg-gradient-to-r from-blue-400 via-indigo-300 to-indigo-200 bg-clip-text text-transparent; }
+}

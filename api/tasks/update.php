@@ -15,6 +15,7 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/auth_guard.php';
+require_once __DIR__ . '/../../includes/scope.php';
 
 // Accept PUT or POST
 if (!in_array($_SERVER['REQUEST_METHOD'], ['PUT', 'POST'])) {
@@ -68,8 +69,15 @@ try {
     $is_status_only = (count($data) === 2 && isset($data['task_id']) && isset($data['status'])) || 
                       (count($data) === 1 && isset($data['status']));
     
+    $viewer = sk_viewer($pdo);
+
     if ($is_status_only) {
-        // Status-only update: allow any team member
+        // Status-only update: admins, the project's manager, or the assigned freelancer.
+        if (!sk_can_move_task($pdo, $viewer, $task)) {
+            respond_json('error', $user_role === 'client'
+                ? 'Clients can follow tasks but not change them.'
+                : 'You can only update tasks assigned to you or on projects you manage.', null, 403);
+        }
         if (empty($data['status'])) {
             http_response_code(400);
             respond_json('error', 'Status is required', null, 400);
@@ -86,12 +94,16 @@ try {
         $stmt = $pdo->prepare("UPDATE task SET status = ?, updated_at = NOW() WHERE task_id = ?");
         $stmt->execute([$data['status'], $task_id]);
         
-        // Log audit
+        // Log audit + activity feed
         log_task_audit($task_id, $user_id, 'update_status', $task['status'], $data['status'], $pdo);
+        $status_labels = ['pending' => 'To do', 'in_progress' => 'In progress', 'on_hold' => 'On hold', 'completed' => 'Done'];
+        sk_log_activity($pdo, (int) $user_id, (int) $task['project_id'],
+            $data['status'] === 'completed' ? 'completed' : 'moved to ' . $status_labels[$data['status']],
+            html_entity_decode($task['meeting_title'], ENT_QUOTES));
         
     } else {
-        // Full update: only creator or admin
-        if (!can_user_action_on_task($task, $user_id, $user_role, 'update_full')) {
+        // Full update: admin or the project's manager
+        if (!sk_can_edit_project($pdo, $viewer, (int) $task['project_id'])) {
             http_response_code(403);
             respond_json('error', 'Permission denied. Only task creator or admin can update task details.', null, 403);
         }

@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./app/**/*.{php,html,js}", "./src/**/*.{html,js}", "./public/**/*.{php,html,js}"],
+  content: ["./*.php", "./public/**/*.{php,html,js}", "./includes/**/*.php", "./assets/js/**/*.js"],
   darkMode: 'class',
   theme: {
     extend: {
@@ -45,9 +45,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Open Sans', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        display: ['Open Sans', 'sans-serif'],
-        body: ['Open Sans', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
       },
       fontSize: {
         h1: ['32px', { lineHeight: '40px', fontWeight: '700', letterSpacing: '-0.5px' }],

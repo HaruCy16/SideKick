@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/auth_guard.php';
+require_once __DIR__ . '/../../includes/scope.php';
 
 // Only accept GET requests
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -94,8 +95,16 @@ try {
         $page = 1;
     }
     
+    // Only the tasks this role may see
+    $viewer = sk_viewer($pdo);
+    $filters['scope'] = sk_task_scope($viewer);
+
     // Get tasks with filters
     $result = get_tasks_with_filters($pdo, $filters, $page);
+    foreach ($result['tasks'] as &$task) {
+        $task['can_move'] = sk_can_move_task($pdo, $viewer, $task);
+    }
+    unset($task);
     
     // Format response
     $response_data = [

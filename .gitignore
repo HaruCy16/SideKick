@@ -49,6 +49,7 @@ temp/
 # Database backups
 database/backups/
 *.sql
+!database/init/*.sql
 
 # Cache
 .cache/
@@ -89,3 +90,15 @@ ehthumbs.db
 # Production files
 .env.production
 config/db.backup.php
+
+# Playwright
+test-results/
+playwright-report/
+
+# Local screenshots and AI tooling (not part of the app)
+shots/
+.agents/
+.claude/
+.codex/
+.impeccable/
+skills-lock.json

@@ -1,255 +1,166 @@
+<?php
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/layout/ui.php';
+
+$notice = null;
+if (isset($_GET['expired'])) $notice = ['warning', 'Your session expired. Please sign in again.'];
+if (isset($_GET['forbidden'])) $notice = ['error', "You don't have access to that page. Sign in with an account that does."];
+if (isset($_GET['registered'])) $notice = ['success', 'Account created. You can sign in now.'];
+
+$demo_accounts = [
+    'admin' => ['Admin', 'admin@test.com', 'AdminPass123!', 'shield-lock'],
+    'manager' => ['Manager', 'manager@test.com', 'ManagerPass123!', 'briefcase'],
+    'freelancer' => ['Freelancer', 'freelancer@test.com', 'FreelancerPass123!', 'code'],
+    'client' => ['Client', 'client@test.com', 'ClientPass123!', 'building-store'],
+];
+$prefill = $demo_accounts[$_GET['demo'] ?? ''] ?? null;
+?>
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sidekick - Sign In</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/output.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in · SideKick</title>
+<?php sk_head_assets(); ?>
 </head>
-<body class="m-0 p-0 font-sans text-slate-900 dark:text-slate-50 bg-slate-50 dark:bg-slate-950">
-    <!-- THEME TOGGLE -->
-    <button id="themeToggle" class="fixed top-5 right-5 w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 cursor-pointer flex items-center justify-center text-2xl hover:scale-110 transition-all duration-250 z-50 shadow-sm dark:shadow-md">🌙</button>
+<body class="min-h-screen bg-white dark:bg-slate-950">
+<div class="flex min-h-screen">
+  <?php require __DIR__ . '/../includes/layout/auth_brand.php'; ?>
 
-    <!-- LOGIN CONTAINER -->
-    <div class="flex min-h-screen w-full">
-        <!-- LEFT PANEL - BRAND (HIDDEN ON MOBILE/TABLET) -->
-        <div class="hidden md:flex md:w-1/2 flex-col items-center justify-center p-12 bg-gradient-to-br from-blue-700 via-blue-600 to-blue-500 relative overflow-hidden">
-            <!-- Background animated circles -->
-            <div class="absolute top-0 right-0 w-80 h-80 -mr-40 -mt-40 rounded-full bg-white bg-opacity-5 blur-3xl animate-pulse"></div>
-            <div class="absolute bottom-0 left-0 w-64 h-64 -ml-32 -mb-32 rounded-full bg-white bg-opacity-3 blur-3xl animate-pulse"></div>
-
-            <!-- Content -->
-            <div class="relative z-10 text-center max-w-sm">
-                <!-- Logo -->
-                <div class="flex items-center justify-center w-20 h-20 rounded-full bg-white bg-opacity-20 mx-auto mb-8">
-                    <span class="text-4xl">👔</span>
-                </div>
-
-                <!-- Heading -->
-                <h1 class="text-4xl font-bold text-white mb-6 leading-tight">Get Started</h1>
-
-                <!-- Description -->
-                <p class="text-base text-white text-opacity-90 mb-8 leading-relaxed">
-                    Join thousands of freelancers managing their projects efficiently
-                </p>
-
-                <!-- Features -->
-                <div class="space-y-4 mb-8">
-                    <div class="flex items-center gap-3 text-white text-sm">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-white bg-opacity-30 font-bold flex-shrink-0">✓</span>
-                        <span>Real-time collaboration</span>
-                    </div>
-                    <div class="flex items-center gap-3 text-white text-sm">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-white bg-opacity-30 font-bold flex-shrink-0">✓</span>
-                        <span>Advanced analytics & reporting</span>
-                    </div>
-                    <div class="flex items-center gap-3 text-white text-sm">
-                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-white bg-opacity-30 font-bold flex-shrink-0">✓</span>
-                        <span>Team management tools</span>
-                    </div>
-                </div>
-
-                <!-- Social Buttons -->
-                <div class="flex flex-col gap-3 mb-8 w-full">
-                    <button type="button" class="w-full px-4 py-3 rounded-lg border-2 border-white border-opacity-30 bg-transparent text-white text-sm font-medium cursor-pointer transition-all duration-250 hover:bg-white hover:bg-opacity-10 hover:border-opacity-50 flex items-center justify-center gap-2">
-                        🔵 Sign in with Google
-                    </button>
-                    <button type="button" class="w-full px-4 py-3 rounded-lg border-2 border-white border-opacity-30 bg-transparent text-white text-sm font-medium cursor-pointer transition-all duration-250 hover:bg-white hover:bg-opacity-10 hover:border-opacity-50 flex items-center justify-center gap-2">
-                        📘 Sign in with Facebook
-                    </button>
-                </div>
-
-                <!-- Divider -->
-                <div class="flex items-center gap-3 mb-8 w-full">
-                    <div class="flex-1 h-px bg-white bg-opacity-20"></div>
-                    <span class="text-xs text-white text-opacity-60 font-medium uppercase">Or</span>
-                    <div class="flex-1 h-px bg-white bg-opacity-20"></div>
-                </div>
-
-                <!-- Sign Up Link -->
-                <p class="text-center text-white text-sm">
-                    Not a member yet? <a href="/SideKick/public/register.php" class="font-semibold no-underline cursor-pointer hover:underline hover:opacity-80 transition-all">Create an account</a>
-                </p>
-            </div>
-        </div>
-
-        <!-- RIGHT PANEL - FORM -->
-        <div class="w-full md:w-1/2 flex flex-col items-center justify-center p-6 md:p-12 bg-white dark:bg-slate-800">
-            <div class="w-full max-w-md">
-                <!-- Form Header -->
-                <div class="mb-8 text-center">
-                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">Log In</h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Welcome back! Sign in to your account</p>
-                </div>
-
-                <!-- Form -->
-                <form id="loginForm" class="space-y-4">
-                    <!-- Email Field -->
-                    <div class="flex flex-col gap-1">
-                        <label class="block text-xs font-medium text-slate-900 dark:text-white">Username or Email</label>
-                        <input
-                            type="text"
-                            id="email"
-                            placeholder="Enter your username or email"
-                            required
-                            class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                        >
-                    </div>
-
-                    <!-- Password Field -->
-                    <div class="flex flex-col gap-1">
-                        <label class="block text-xs font-medium text-slate-900 dark:text-white">Password</label>
-                        <div class="relative">
-                            <input
-                                type="password"
-                                id="passwordInput"
-                                placeholder="Enter your password"
-                                required
-                                class="w-full px-4 py-3 pr-10 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                            >
-                            <button
-                                type="button"
-                                id="passwordToggle"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer text-sm"
-                            >👁️</button>
-                        </div>
-                    </div>
-
-                    <!-- Options -->
-                    <div class="flex justify-between items-center mt-4 mb-6 text-sm">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                id="rememberMe"
-                                class="w-4 h-4 rounded border border-slate-300 dark:border-slate-600 cursor-pointer accent-blue-600"
-                            >
-                            <span class="text-slate-600 dark:text-slate-400">Remember me</span>
-                        </label>
-                        <a href="/SideKick/public/forgot-password.php" class="font-medium text-blue-600 hover:text-blue-700 dark:hover:text-blue-500 no-underline hover:underline transition-colors">
-                            Forgot Password?
-                        </a>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button
-                        type="submit"
-                        class="w-full px-4 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-250 shadow-sm hover:shadow-md mb-5"
-                    >
-                        Sign In
-                    </button>
-                </form>
-
-                <!-- Divider -->
-                <div class="relative flex items-center gap-3 my-6">
-                    <div class="flex-1 h-px bg-slate-300 dark:bg-slate-600"></div>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Or</span>
-                    <div class="flex-1 h-px bg-slate-300 dark:bg-slate-600"></div>
-                </div>
-
-                <!-- Social Buttons -->
-                <div class="flex flex-col gap-3 mb-5">
-                    <button type="button" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white text-xs font-medium cursor-pointer transition-all duration-250 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center gap-2">
-                        🔵 Sign in with Google
-                    </button>
-                    <button type="button" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white text-xs font-medium cursor-pointer transition-all duration-250 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center gap-2">
-                        📘 Sign in with Facebook
-                    </button>
-                </div>
-
-                <!-- Footer -->
-                <div class="text-center text-xs text-slate-600 dark:text-slate-400">
-                    Not a member yet? 
-                    <a href="/SideKick/public/register.php" class="font-semibold text-blue-600 hover:text-blue-700 dark:hover:text-blue-500 no-underline cursor-pointer">
-                        Sign up
-                    </a>
-                </div>
-            </div>
-        </div>
+  <main class="flex flex-1 flex-col">
+    <div class="flex h-16 items-center justify-between px-6 sm:px-10">
+      <a href="<?= e(sk_url('')) ?>" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i> Home
+      </a>
+      <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+        <i class="ti ti-moon text-xl dark:hidden" aria-hidden="true"></i><i class="ti ti-sun text-xl hidden dark:inline" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        
-        if (savedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-            themeToggle.textContent = '☀️';
-        }
+    <div class="flex flex-1 items-center justify-center px-6 pb-12 sm:px-10">
+      <div class="w-full max-w-sm">
+        <a href="<?= e(sk_url('')) ?>" class="mb-8 flex items-center gap-2.5 lg:hidden">
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white">SK</span>
+          <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">SideKick</span>
+        </a>
 
-        themeToggle.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            const isDark = document.documentElement.classList.contains('dark');
-            themeToggle.textContent = isDark ? '☀️' : '🌙';
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        });
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Sign in to SideKick</h1>
+        <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+          New here? <a href="<?= e(sk_url('public/register.php')) ?>" class="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Create an account</a>
+        </p>
 
-        // Password Toggle
-        const passwordInput = document.getElementById('passwordInput');
-        const passwordToggle = document.getElementById('passwordToggle');
+        <?php if ($notice): [$tone, $msg] = $notice; ?>
+          <div class="mt-6 flex gap-2.5 rounded-md border p-3 text-sm <?= [
+              'success' => 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300',
+              'warning' => 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300',
+              'error' => 'border-red-200 bg-red-50 text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300',
+          ][$tone] ?>" role="status">
+            <i class="ti ti-<?= $tone === 'success' ? 'circle-check' : 'alert-circle' ?> mt-px text-base" aria-hidden="true"></i><span><?= e($msg) ?></span>
+          </div>
+        <?php endif; ?>
 
-        if (passwordToggle) {
-            passwordToggle.addEventListener('click', (e) => {
-                e.preventDefault();
-                const type = passwordInput.type === 'password' ? 'text' : 'password';
-                passwordInput.type = type;
-                passwordToggle.textContent = type === 'password' ? '👁️' : '🙈';
-            });
-        }
+        <div id="formError" hidden role="alert" class="mt-6 flex gap-2.5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
+          <i class="ti ti-alert-circle mt-px text-base" aria-hidden="true"></i><span id="formErrorText"></span>
+        </div>
 
-        // Form Submit
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('passwordInput').value;
-            const submitBtn = document.querySelector('button[type="submit"]');
-            
-            if (!email || !password) {
-                alert('Please enter both email and password');
-                return;
-            }
-            
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Signing In...';
-            
-            try {
-                const response = await fetch('/SideKick/api/auth/login.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        email: email,
-                        password: password
-                    })
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok && data.success) {
-                    const role = data.data.role;
-                    const dashboards = {
-                        'admin': '/SideKick/public/admin/dashboard.php',
-                        'manager': '/SideKick/public/project_manager/dashboard.php',
-                        'freelancer': '/SideKick/public/freelancer/dashboard.php',
-                        'client': '/SideKick/public/client/dashboard.php'
-                    };
-                    const dashboard = dashboards[role] || '/SideKick/public/dashboard.php';
-                    window.location.href = dashboard;
-                } else {
-                    alert(data.message || 'Login failed. Please try again.');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Sign In';
-                }
-            } catch (error) {
-                console.error('Login error:', error);
-                alert('An error occurred. Please try again.');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Sign In';
-            }
-        });
-    </script>
+        <form id="loginForm" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="email" class="label">Email</label>
+            <input type="email" id="email" name="email" class="input input-lg" autocomplete="email" required
+                   placeholder="you@company.com" value="<?= e($prefill[1] ?? '') ?>">
+          </div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label for="passwordInput" class="label mb-0">Password</label>
+              <a href="<?= e(sk_url('public/forgot-password.php')) ?>" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Forgot password?</a>
+            </div>
+            <div class="relative">
+              <input type="password" id="passwordInput" name="password" class="input input-lg pr-12" autocomplete="current-password" required
+                     placeholder="Your password" value="<?= e($prefill[2] ?? '') ?>">
+              <button type="button" id="passwordToggle" class="btn-icon absolute right-1 top-1/2 -translate-y-1/2" aria-label="Show password" aria-pressed="false">
+                <i class="ti ti-eye text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-full">Sign in</button>
+        </form>
+
+        <div class="mt-10">
+          <div class="flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-slate-400">
+            <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>Try a demo account<span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <?php foreach ($demo_accounts as $key => [$label, $email, $pass, $icon]): ?>
+              <button type="button" class="btn btn-secondary h-11 justify-start" data-demo-email="<?= e($email) ?>" data-demo-pass="<?= e($pass) ?>">
+                <i class="ti ti-<?= e($icon) ?> text-base text-indigo-500" aria-hidden="true"></i><?= e($label) ?>
+              </button>
+            <?php endforeach; ?>
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-400">Fills in the credentials. All demo data is fictional.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const DASHBOARDS = {
+  admin: '/SideKick/public/admin/dashboard.php',
+  manager: '/SideKick/public/project_manager/dashboard.php',
+  freelancer: '/SideKick/public/freelancer/dashboard.php',
+  client: '/SideKick/public/client/dashboard.php',
+};
+const form = document.getElementById('loginForm');
+const email = document.getElementById('email');
+const password = document.getElementById('passwordInput');
+const submitBtn = form.querySelector('button[type="submit"]');
+
+function showError(msg) {
+  document.getElementById('formErrorText').textContent = msg;
+  document.getElementById('formError').hidden = !msg;
+}
+
+document.getElementById('passwordToggle').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  const show = password.type === 'password';
+  password.type = show ? 'text' : 'password';
+  btn.setAttribute('aria-pressed', String(show));
+  btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  btn.querySelector('i').className = 'ti ' + (show ? 'ti-eye-off' : 'ti-eye') + ' text-lg';
+});
+
+document.querySelectorAll('[data-demo-email]').forEach((b) =>
+  b.addEventListener('click', () => {
+    email.value = b.dataset.demoEmail;
+    password.value = b.dataset.demoPass;
+    showError('');
+    submitBtn.focus();
+  })
+);
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  showError('');
+  if (!email.value.trim() || !password.value) {
+    showError('Enter your email and password.');
+    (email.value.trim() ? password : email).focus();
+    return;
+  }
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="ti ti-loader-2 animate-spin" aria-hidden="true"></i> Signing in…';
+  const res = await SK.api('/SideKick/api/auth/login.php', {
+    method: 'POST',
+    body: JSON.stringify({ email: email.value.trim(), password: password.value }),
+  });
+  if (res && res.ok && res.data.success) {
+    window.location.href = DASHBOARDS[res.data.data.role] || '/SideKick/public/login.php';
+    return;
+  }
+  showError((res && res.data && res.data.message) || 'Something went wrong. Please try again.');
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Sign in';
+  password.select();
+});
+</script>
 </body>
 </html>

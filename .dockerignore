@@ -1,0 +1,7 @@
+.git
+node_modules
+sessions
+logs
+test-results
+playwright-report
+*.md

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 try {
     // Check if user is authenticated
-    $user = get_current_user();
+    $user = get_auth_user(); // (get_current_user() is a PHP built-in: the OS user, never null)
     
     if (!$user) {
         respond_json('error', 'Not authenticated', null, API_UNAUTHORIZED);

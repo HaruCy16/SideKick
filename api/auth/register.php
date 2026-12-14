@@ -67,8 +67,8 @@ if ($password !== $password_confirm) {
     respond_json('error', 'Passwords do not match', null, API_BAD_REQUEST);
 }
 
-// Validate role
-if (!in_array($role, array_keys(ROLES))) {
+// Validate role (public sign-up can never create administrators)
+if (!in_array($role, ['freelancer', 'client', 'manager'], true)) {
     respond_json('error', 'Invalid role selected', null, API_BAD_REQUEST);
 }
 

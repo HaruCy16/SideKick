@@ -170,7 +170,7 @@ function is_manager() {
  * @return string Formatted currency
  */
 function format_currency($amount) {
-    return CURRENCY_SYMBOL . number_format($amount, 2);
+    return APP_CURRENCY_SYMBOL . number_format($amount, 2);
 }
 
 /**
@@ -416,6 +416,12 @@ function get_tasks_with_filters($pdo, $filters = [], $page = 1) {
         $where_clauses[] = "t.priority = ?";
         $bind_values[] = $filters['priority'];
     }
+
+    // Role scope from includes/scope.php: [sql, params]
+    if (!empty($filters['scope'])) {
+        $where_clauses[] = $filters['scope'][0];
+        array_push($bind_values, ...$filters['scope'][1]);
+    }
     
     $where_sql = !empty($where_clauses) ? "WHERE " . implode(" AND ", $where_clauses) : "";
     
@@ -436,7 +442,7 @@ function get_tasks_with_filters($pdo, $filters = [], $page = 1) {
     
     // Pagination
     $page = max(1, intval($page));
-    $per_page = 10;
+    $per_page = 50;
     $offset = ($page - 1) * $per_page;
     
     // Get tasks
