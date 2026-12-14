@@ -102,3 +102,8 @@ shots/
 .codex/
 .impeccable/
 skills-lock.json
+
+# Server-only config and deploy bundles
+config/local.php
+config/local.production.php
+dist/

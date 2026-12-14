@@ -4,6 +4,11 @@
  * Define application constants and settings
  */
 
+// Server-specific overrides (database credentials, DEBUG_MODE). Never committed.
+if (is_file(__DIR__ . '/local.php')) {
+    require_once __DIR__ . '/local.php';
+}
+
 // ===== SECURITY & GENERAL SETTINGS =====
 define('APP_NAME', 'Freelance Management System');
 define('BASE_URL', 'http://localhost/SideKick');
@@ -73,9 +78,8 @@ define('ITEMS_PER_PAGE', 20);
 define('ITEMS_PER_PAGE_ADMIN', 50);
 
 // ===== ERROR REPORTING =====
-// Development environment - show errors
-// Change to 0 for production
-define('DEBUG_MODE', true);
+// Shows errors on screen unless config/local.php sets DEBUG_MODE to false (production).
+defined('DEBUG_MODE') || define('DEBUG_MODE', true);
 
 if (DEBUG_MODE) {
     error_reporting(E_ALL);

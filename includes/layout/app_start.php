@@ -28,7 +28,7 @@ $main_class = $main_class ?? 'px-4 py-6 sm:px-6 lg:px-8 lg:py-8';
               dark:border-slate-800 dark:bg-slate-900">
   <div class="flex h-16 shrink-0 items-center justify-between gap-2 px-5 border-b border-slate-200 dark:border-slate-800">
     <a href="<?= e(sk_page_url($current_role, 'dashboard')) ?>" class="flex items-center gap-2.5">
-      <span class="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white">SK</span>
+      <?= sk_logo('h-8 w-8') ?>
       <span class="text-base font-bold tracking-tight text-slate-900 dark:text-white">SideKick</span>
     </a>
     <button type="button" class="btn-icon lg:hidden" data-sidebar-close aria-label="Close navigation">

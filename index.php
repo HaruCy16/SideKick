@@ -40,7 +40,7 @@ $img = fn(string $name, string $theme) => sk_url("assets/img/landing/{$name}-{$t
 <header class="sticky top-0 z-40 border-b border-white/5 bg-[#04060f]/80 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
     <a href="<?= e(sk_url('')) ?>" class="flex items-center gap-2.5">
-      <span class="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-[0_0_20px_-4px_rgba(79,70,229,0.8)]">SK</span>
+      <?= sk_logo('h-8 w-8 drop-shadow-[0_0_14px_rgba(79,70,229,0.7)]') ?>
       <span class="text-base font-bold tracking-tight text-white">SideKick</span>
     </a>
     <nav class="hidden items-center gap-1 md:flex" aria-label="Sections">
@@ -314,7 +314,7 @@ $img = fn(string $name, string $theme) => sk_url("assets/img/landing/{$name}-{$t
 <footer>
   <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
     <div class="flex items-center gap-2.5">
-      <span class="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-xs font-bold text-white">SK</span>
+      <?= sk_logo('h-7 w-7') ?>
       <span>SideKick · an academic portfolio project. All data is fictional.</span>
     </div>
     <nav class="flex gap-6" aria-label="Footer">

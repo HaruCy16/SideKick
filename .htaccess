@@ -24,7 +24,7 @@ Options -Indexes
 RewriteRule "^\." - [F]
 
 # Block access to sensitive directories (but allow test for now)
-RewriteRule "^(config|includes|logs|database)/" - [F]
+RewriteRule "^(config|includes|logs|database|sessions|tests?|docker|node_modules)/" - [F]
 
 # Set default character encoding
 AddDefaultCharset UTF-8

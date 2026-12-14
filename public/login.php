@@ -40,7 +40,7 @@ $prefill = $demo_accounts[$_GET['demo'] ?? ''] ?? null;
     <div class="flex flex-1 items-center justify-center px-6 pb-12 sm:px-10">
       <div class="w-full max-w-sm">
         <a href="<?= e(sk_url('')) ?>" class="mb-8 flex items-center gap-2.5 lg:hidden">
-          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white">SK</span>
+          <?= sk_logo('h-9 w-9') ?>
           <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">SideKick</span>
         </a>
 

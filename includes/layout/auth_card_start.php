@@ -12,7 +12,7 @@
 <body class="min-h-screen">
 <header class="flex h-16 items-center justify-between px-6 sm:px-10">
   <a href="<?= e(sk_url('')) ?>" class="flex items-center gap-2.5">
-    <span class="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white">SK</span>
+    <?= sk_logo('h-8 w-8') ?>
     <span class="text-base font-bold tracking-tight text-slate-900 dark:text-white">SideKick</span>
   </a>
   <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">

@@ -8,7 +8,7 @@ $brand_copy = $brand_copy ?? 'Projects, tasks, notes and reporting for freelance
   <div class="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden="true"></div>
 
   <a href="<?= e(sk_url('')) ?>" class="relative flex items-center gap-2.5 text-white">
-    <span class="flex h-9 w-9 items-center justify-center rounded-md bg-white/15 text-sm font-bold ring-1 ring-white/25">SK</span>
+    <?= sk_logo('h-9 w-9', 'glass') ?>
     <span class="text-lg font-bold tracking-tight">SideKick</span>
   </a>
 

@@ -65,6 +65,24 @@ if (!function_exists('sk_current_user')) {
     }
 }
 
+if (!function_exists('sk_logo')) {
+    /**
+     * The SideKick mark (inline SVG so it inherits size from classes).
+     * $variant 'glass' is for use on top of the brand gradient.
+     */
+    function sk_logo(string $class = 'h-8 w-8', string $variant = 'solid'): string
+    {
+        static $n = 0;
+        $id = 'skg' . (++$n);
+        $bg = $variant === 'glass'
+            ? '<rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".15"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#fff" stroke-opacity=".3"/>'
+            : "<defs><linearGradient id=\"$id\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2563EB\"/><stop offset=\"1\" stop-color=\"#4F46E5\"/></linearGradient></defs><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"url(#$id)\"/>";
+        return '<svg class="' . e($class) . ' shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' . $bg
+            . '<path d="M21 10.5a5 5 0 0 0-5-2.5h-1.5a4 4 0 0 0 0 8h3a4 4 0 0 1 0 8H16a5 5 0 0 1-5-2.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+            . '<circle cx="24.5" cy="7.5" r="2" fill="#C7D2FE"/></svg>';
+    }
+}
+
 if (!function_exists('sk_asset')) {
     /** URL for a local asset with a cache-busting version (file mtime). */
     function sk_asset(string $path): string
@@ -79,6 +97,7 @@ if (!function_exists('sk_head_assets')) {
     function sk_head_assets(): void
     {
         ?>
+<link rel="icon" href="<?= e(sk_asset('assets/img/logo.svg')) ?>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">

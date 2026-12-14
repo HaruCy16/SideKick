@@ -125,6 +125,24 @@ npm run test:e2e:report   # opens the HTML report with screenshots of every page
 
 Set `BASE_URL=http://localhost/SideKick/` to run the same tests against XAMPP.
 
+
+## Deploying to InfinityFree
+
+The app lives at `/SideKick/` on the host; the bundle adds a redirect from the bare domain.
+
+1. **Create the database.** In the InfinityFree control panel open *MySQL Databases*, create one (e.g. `sidekick`) and note the host (`sqlXXX.infinityfree.com`), database name and user (`if0_…`). The password is your hosting account password (client area → *Account* → *MySQL Password*).
+2. **Import the data.** Open *phpMyAdmin* for that database → *Import* → `database/init/01-schema.sql`, then again for `database/init/02-seed.sql`. Skip `03-notes.sql`: it is only for upgrading an older database.
+3. **Add your credentials.** Copy `config/local.example.php` to `config/local.production.php` and fill in the values. This file is git-ignored.
+4. **Build the bundle.** Run `npm run build:deploy`. It writes `dist/infinityfree/htdocs/` and `dist/sidekick-infinityfree.zip`, with production settings (errors hidden) and only the files the site needs.
+5. **Upload.** With an FTP client (FTP details are under *FTP Accounts*), upload the **contents** of `dist/infinityfree/htdocs/` into the account's `htdocs/` folder and delete InfinityFree's default `index2.html`. Or upload the zip in the online file manager and extract it into `htdocs/`.
+6. **Open the site.** `https://your-site.infinityfreeapp.com/` redirects to `/SideKick/`. Sign in with any demo account. Optionally enable the free SSL certificate in the control panel, then uncomment the HTTPS redirect in `htdocs/SideKick/.htaccess`.
+
+Notes:
+
+- `config/`, `includes/`, `sessions/` and `logs/` are blocked from the web by `.htaccess`.
+- Demo dates are relative to the import day. Re-import both SQL files to refresh the demo.
+- InfinityFree's bot protection blocks command-line tools like `curl`, so check the site in a browser.
+
 ## Installation (XAMPP)
 
 ### Prerequisites
